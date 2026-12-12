@@ -1,0 +1,13 @@
+# Lo que genera Maven al compilar (se vuelve a crear solo)
+target/
+
+# Ajustes privados de NetBeans de tu ordenador
+nbproject/private/
+nbactions*.xml
+
+# Informes ya compilados (se generan desde el .jrxml)
+*.jasper
+
+# Archivos basura de Windows
+Thumbs.db
+desktop.ini
