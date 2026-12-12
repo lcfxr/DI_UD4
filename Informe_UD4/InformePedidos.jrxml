@@ -3,9 +3,42 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="InformePedidos" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3d38e07e-94de-4482-b1d9-fa9d4718017e">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sample DB"/>
+	<subDataset name="GastosPorCiudad" uuid="37378392-ab5a-4bf1-8f8e-7ecaad97b955">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sample DB"/>
+		<parameter name="Ciudad" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT *
+FROM(
+SELECT SHIPCITY, SUM(FREIGHT) AS TOTAL_GASTOS
+FROM ORDERS 
+GROUP BY SHIPCITY
+ORDER BY TOTAL_GASTOS DESC
+LIMIT 10
+) AS TOP_CIUDADES
+UNION
+SELECT SHIPCITY, SUM(FREIGHT) AS TOTAL_GASTOS
+FROM ORDERS
+WHERE SHIPCITY = $P{Ciudad}
+GROUP BY SHIPCITY
+ORDER BY TOTAL_GASTOS DESC
+]]>
+		</queryString>
+		<field name="SHIPCITY" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="SHIPCITY"/>
+			<property name="com.jaspersoft.studio.field.label" value="SHIPCITY"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+		</field>
+		<field name="TOTAL_GASTOS" class="java.math.BigDecimal">
+			<property name="com.jaspersoft.studio.field.name" value="TOTAL_GASTOS"/>
+			<property name="com.jaspersoft.studio.field.label" value="TOTAL_GASTOS"/>
+		</field>
+	</subDataset>
+	<parameter name="Ciudad" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[SELECT ORDERID, CUSTOMERID, ORDERDATE, SHIPCITY, FREIGHT
-FROM ORDERS]]>
+FROM ORDERS
+WHERE SHIPCITY LIKE $P{Ciudad}]]>
 	</queryString>
 	<field name="ORDERID" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="ORDERID"/>
@@ -166,7 +199,8 @@ FROM ORDERS]]>
 		<band height="54" splitType="Stretch"/>
 	</pageFooter>
 	<summary>
-		<band height="70" splitType="Stretch">
+		<band height="380" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField pattern="#,#00.###;(#,#00.###-)">
 				<reportElement x="310" y="10" width="160" height="30" uuid="e8a614d3-0702-4fe2-9537-6b93189d5ba0">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -182,6 +216,39 @@ FROM ORDERS]]>
 				<textElement textAlignment="Center"/>
 				<text><![CDATA[TOTAL GASTOS DE ENVIO:]]></text>
 			</staticText>
+			<barChart>
+				<chart evaluationTime="Report">
+					<reportElement x="30" y="60" width="490" height="256" uuid="018f3651-b9fe-4345-a2e0-4814215a0273"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<dataset>
+						<datasetRun subDataset="GastosPorCiudad" uuid="2686dcf5-3026-4476-b7a4-1d1e022eb322">
+							<datasetParameter name="Ciudad">
+								<datasetParameterExpression><![CDATA[$P{Ciudad}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+					</dataset>
+					<categorySeries>
+						<seriesExpression><![CDATA["Gastos de envio"]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{SHIPCITY}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{TOTAL_GASTOS}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<barPlot>
+					<plot/>
+					<itemLabel/>
+					<categoryAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</valueAxisFormat>
+				</barPlot>
+			</barChart>
 		</band>
 	</summary>
 </jasperReport>
