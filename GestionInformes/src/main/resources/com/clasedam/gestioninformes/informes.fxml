@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
@@ -19,6 +21,19 @@
    <top>
       <VBox alignment="TOP_CENTER" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
+            <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <MenuButton mnemonicParsing="false" text="? Ayuda">
+                    <items>
+                      <MenuItem fx:id="miManualUsuario" mnemonicParsing="false" text="Manual de usuario" />
+                        <MenuItem fx:id="miGuiaReferencia" mnemonicParsing="false" text="Guia de referencia" />
+                      <MenuItem fx:id="miTutorial" mnemonicParsing="false" text="Tutorial" />
+                        <MenuItem fx:id="miDocumentacionDatos" mnemonicParsing="false" text="Documentacion de datos" />
+                        <MenuItem fx:id="miJavadoc" mnemonicParsing="false" text="Documentacion Tecnica" />
+                    </items>
+                  </MenuButton>
+               </children>
+            </HBox>
             <Label text="Informe de pedidos">
                <font>
                   <Font name="System Bold" size="19.0" />

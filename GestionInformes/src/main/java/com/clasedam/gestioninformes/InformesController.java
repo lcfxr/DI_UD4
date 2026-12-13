@@ -5,13 +5,18 @@
 package com.clasedam.gestioninformes;
 
 import java.io.File;
+import java.net.URL;
 import javafx.embed.swing.SwingNode;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.StackPane;
+import javafx.scene.web.WebView;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import javax.swing.SwingUtilities;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.swing.JRViewer;
@@ -32,6 +37,22 @@ public class InformesController {
 
     @FXML
     private StackPane contenedorInforme;
+
+    @FXML
+    private MenuItem miDocumentacionDatos;
+
+    @FXML
+    private MenuItem miGuiaReferencia;
+
+    @FXML
+    private MenuItem miJavadoc;
+
+    @FXML
+    private MenuItem miManualUsuario;
+
+    @FXML
+    private MenuItem miTutorial;
+
     
     //Guarda el ultimo informe generado para poder exportarlo despues a PDF
     private JasperPrint informeActual;
@@ -60,6 +81,12 @@ public class InformesController {
         }
         btnGenerar.setOnAction(event->generarInforme());//Cuando se pulse el boton Generar se ejecuta generarInformes
         btnExportar.setOnAction(event -> exportarPDF());//Cuando le demos a exportar se ejecuta exportarPdf
+        //Botones de la ayuda
+        miManualUsuario.setOnAction(event -> mostrarAyuda("/ayuda/manual/Manualusuario.html","Manual de usuario"));
+        miGuiaReferencia.setOnAction(event -> mostrarAyuda("/ayuda/referencia/Guiadereferencia.html","Guía de referencia"));
+        miTutorial.setOnAction(event -> mostrarAyuda("/ayuda/tutorial/Tutorial.html","Tutorial"));
+        miDocumentacionDatos.setOnAction(event -> mostrarAyuda("/ayuda/datos/Documentaciondedatos.html","Documentación de datos"));
+        miJavadoc.setOnAction(event -> mostrarAyuda("/ayuda/javadoc/index.html","Documentación técnica (Javadoc)"));
     }
     
     /**
@@ -163,6 +190,40 @@ public class InformesController {
             e.printStackTrace();
             
         }
+    }
+    
+    public void mostrarAyuda(String ruta, String titulo){
+        
+        //1º Busca el HTML dentro de resources y devuelve la direccion si existe
+        URL recurso=getClass().getResource(ruta);
+        
+        //2º Si no lo encuentra avisa y sale del metodo
+        if(recurso==null){
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error de ayuda");
+            alerta.setHeaderText(
+                    "No se encuentra el documento de ayuda");
+            alerta.setContentText(
+                    "El documento no está disponible.");
+            alerta.showAndWait();
+            return; // sale sin crear la ventana
+        }
+        
+        //3º Crea un mini navegador
+        WebView visorAyuda=new WebView();
+        visorAyuda.getEngine().load(recurso.toExternalForm());//el motor del navegador, carga la pagina y convierte la URL a texto.
+        
+        //4º Crea la ventana NUEVA
+        Stage ventanaAyuda= new Stage();
+        
+        //Titulo de la ventana
+        ventanaAyuda.setTitle(titulo);
+        ventanaAyuda.setScene(new Scene(visorAyuda, 900, 700));
+        
+        //5º Enseña la ventana 
+        ventanaAyuda.show();
+        
+              
     }
     
 }
