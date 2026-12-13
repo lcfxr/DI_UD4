@@ -17,8 +17,8 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.swing.JRViewer;
 
 /**
- *
- * @author nerea
+ * Esta clase es la que controla los botones y todas las funcionalidades de la ventana
+ * @author Nerea Garcia Vergara
  */
 public class InformesController {
      @FXML
@@ -36,6 +36,9 @@ public class InformesController {
     //Guarda el ultimo informe generado para poder exportarlo despues a PDF
     private JasperPrint informeActual;
     
+    /**
+     * Este metodo prepara los botones para que se activen al pulsarlos, tambien prepara la visualizacion de la ventana
+     */
     @FXML
     public void initialize(){
         try{
@@ -59,18 +62,20 @@ public class InformesController {
         btnExportar.setOnAction(event -> exportarPDF());//Cuando le demos a exportar se ejecuta exportarPdf
     }
     
-    //Metodo que se ejecuta al pulsar generar informe
+    /**
+     * Metodo que se ejecuta al pulsar generar informe.
+     * Valida la ciudad, genera el informe y lo enseña en el visor.
+     */
     private void generarInforme(){
         try{
             //1º Textos elegidos en el combo, sin espacios
             String ciudad=cmbCiudad.getEditor().getText().trim();
-            System.out.println("Ciudad elegida: [" + ciudad + "]");
             
             //2º Si esta vacio o es "Todas las ciudades usamos un comodi para que salgan todas
             if(ciudad.isEmpty()||ciudad.equals("Todas las ciudades")){
                 ciudad="%";
             }else{
-                //Esta parte es para que no tengamos que poner la ciudad perfctamente, puede tener solo unas letras o estar en mayusculas o miusculas y demas
+                //Esta parte es para que no tengamos que poner la ciudad perfctamente, no importan las mayúsculas: "madrid" vale igual que "Madrid"
                 boolean encontrada=false;
                 for(String nombre: cmbCiudad.getItems()){
                     if(nombre.equalsIgnoreCase(ciudad)){
@@ -119,7 +124,10 @@ public class InformesController {
         }
     }
     
-    //Metodo para exportar el PDF
+    /**
+     * Metodo para exportar el PDF.
+     * En este metodo se pide donde guardar el PDF, tiene avisos si ha habido algun error y exporta el PDF.
+     */
     public void exportarPDF(){
         
         //Preparar a ventana de guardar como
