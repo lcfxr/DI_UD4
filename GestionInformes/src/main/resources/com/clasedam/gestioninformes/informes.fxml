@@ -5,12 +5,12 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.clasedam.gestioninformes.InformesController">
    <padding>
@@ -27,9 +27,18 @@
             <HBox alignment="TOP_CENTER" prefWidth="200.0" spacing="15.0">
                <children>
                   <Label text="Ciudad:" />
-                  <ComboBox fx:id="cmbCiudad" prefWidth="220.0" />
-                  <Button fx:id="btnGenerar" mnemonicParsing="false" text="Generar Informe" />
-                  <Button fx:id="btnExportar" disable="true" mnemonicParsing="false" text="Exportar a PDF" />
+                  <ComboBox fx:id="cmbCiudad" editable="true" prefWidth="220.0">
+                     <tooltip>
+                        <Tooltip text="Selecciona o escribe una ciudad para filtrar pedidos" />
+                     </tooltip></ComboBox>
+                  <Button fx:id="btnGenerar" mnemonicParsing="false" text="Generar Informe">
+                     <tooltip>
+                        <Tooltip text="Genera un informe de los pedidos de la ciudad seleccionada" />
+                     </tooltip></Button>
+                  <Button fx:id="btnExportar" disable="true" mnemonicParsing="false" text="Exportar a PDF">
+                     <tooltip>
+                        <Tooltip text="Guarda el informe generado en un archivo PDF" />
+                     </tooltip></Button>
                </children>
             </HBox>
             <Separator prefWidth="200.0" />
