@@ -1,0 +1,22 @@
+CREATE DATABASE IF NOT EXISTS deporte;
+GRANT ALL PRIVILEGES ON deporte.* TO 'jasper'@'%';
+USE deporte;
+DROP TABLE IF EXISTS ALQUILERES;
+CREATE TABLE ALQUILERES (
+ ID INT PRIMARY KEY,
+ MATERIAL VARCHAR(100) NOT NULL,
+ FECHA DATE NOT NULL,
+ UNIDADES INT NOT NULL,
+ IMPORTE DECIMAL(10,2) NOT NULL
+);
+INSERT INTO ALQUILERES VALUES
+(1, 'Bicicleta', '2026-12-01', 2, 30.00),
+(2, 'Raqueta', '2026-12-01', 3, 18.00),
+(3, 'Patines', '2026-12-02', 2, 20.00),
+(4, 'Balon', '2026-12-02', 4, 16.00),
+(5, 'Bicicleta', '2026-12-03', 1, 15.00),
+(6, 'Raqueta', '2026-12-03', 2, 12.00),
+(7, 'Patines', '2026-12-04', 3, 30.00),
+(8, 'Balon', '2026-12-04', 2, 8.00),
+(9, 'Bicicleta', '2026-12-05', 3, 45.00),
+(10, 'Raqueta', '2026-12-05', 1, 6.00);

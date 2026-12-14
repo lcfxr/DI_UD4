@@ -11,3 +11,6 @@ nbactions*.xml
 # Archivos basura de Windows
 Thumbs.db
 desktop.ini
+
+# Carpeta creada por una extensión, no es parte del trabajo
+.github/

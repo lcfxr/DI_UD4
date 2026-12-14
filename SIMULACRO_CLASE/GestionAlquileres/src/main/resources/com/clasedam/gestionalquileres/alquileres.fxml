@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.clasedam.gestionalquileres.AlquileresController"
+            prefWidth="1000" prefHeight="750"
+            style="-fx-background-color: #F1F5F9;">
+
+    <top>
+        <VBox spacing="12">
+
+            <HBox alignment="CENTER_LEFT" spacing="15"
+                  style="-fx-background-color: #1E3A5F;">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+
+                <Label text="SportRent"
+                       style="-fx-font-size: 26px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;"/>
+
+                <Label text="Gestión de alquileres"
+                       style="-fx-font-size: 16px;
+                              -fx-text-fill: white;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_RIGHT"
+                      prefWidth="150" prefHeight="40"/>
+
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <padding>
+                    <Insets top="5" right="20" bottom="15" left="20"/>
+                </padding>
+
+                <Label text="Material:"
+                       style="-fx-font-size: 14px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #1E3A5F;"/>
+
+                <ComboBox fx:id="cmbMaterial"
+                          editable="true"
+                          prefWidth="230"/>
+
+                <Button fx:id="btnGenerar"
+                        text="Generar informe"
+                        style="-fx-background-color: #1E3A5F;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button fx:id="btnExportar"
+                        text="Exportar a PDF"
+                        disable="true"
+                        style="-fx-background-color: #2563EB;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="contenedorInforme"
+                   style="-fx-background-color: white;
+                          -fx-border-color: #CBD5E1;">
+            <BorderPane.margin>
+                <Insets top="5" right="20" bottom="15" left="20"/>
+            </BorderPane.margin>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <Label text="SportRent | Gestión de informes"
+               maxWidth="Infinity"
+               alignment="CENTER"
+               style="-fx-background-color: #1E3A5F;
+                      -fx-text-fill: white;
+                      -fx-padding: 10px;"/>
+    </bottom>
+
+</BorderPane>
