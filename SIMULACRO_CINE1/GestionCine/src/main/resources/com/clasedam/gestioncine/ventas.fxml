@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="750" prefWidth="1000" style="-fx-background-color: #FAF5F7;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.clasedam.gestioncine.VentasController">
+
+    <top>
+        <VBox spacing="12">
+
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #5E1A33;">
+                <padding>
+                    <Insets bottom="15" left="20" right="20" top="15" />
+                </padding>
+
+                <Label style="-fx-font-size: 26px;                               -fx-font-weight: bold;                               -fx-text-fill: white;" text="CineLuz" />
+
+                <Label style="-fx-font-size: 16px;                               -fx-text-fill: white;" text="Gestión de ventas" />
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <HBox alignment="CENTER_RIGHT" prefHeight="40" prefWidth="150" />
+            <MenuButton mnemonicParsing="false" text="? Ayuda">
+              <items>
+                <MenuItem fx:id="miTutorial" mnemonicParsing="false" text="Tutorial" />
+                <MenuItem fx:id="miUsuario" mnemonicParsing="false" text="Manual de Usuario" />
+                  <MenuItem fx:id="miReferencia" mnemonicParsing="false" text="Guia de referencia" />
+                  <MenuItem fx:id="miJavadoc" mnemonicParsing="false" text="Documentacion tecnica" />
+                  <MenuItem fx:id="miDatos" mnemonicParsing="false" text="Documentacion de datos" />
+              </items>
+            </MenuButton>
+
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <padding>
+                    <Insets bottom="15" left="20" right="20" top="5" />
+                </padding>
+
+                <Label style="-fx-font-size: 14px;                               -fx-font-weight: bold;                               -fx-text-fill: #5E1A33;" text="Sala:" />
+
+                <ComboBox fx:id="cmbSala" editable="true" prefWidth="230">
+               <tooltip>
+                  <Tooltip text="Introduce un numero de sala para generar el informe" />
+               </tooltip></ComboBox>
+
+                <Button fx:id="btnGenerar" style="-fx-background-color: #5E1A33;                                -fx-text-fill: white;                                -fx-font-weight: bold;" text="Generar informe">
+               <tooltip>
+                  <Tooltip text="Pulsa para generar el informe" />
+               </tooltip></Button>
+
+                <Button fx:id="btnExportar" disable="true" style="-fx-background-color: #B8325E;                                -fx-text-fill: white;                                -fx-font-weight: bold;" text="Exportar a PDF">
+               <tooltip>
+                  <Tooltip text="Pulsa para exportar en PDF" />
+               </tooltip></Button>
+
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="contenedorInforme" style="-fx-background-color: white;                           -fx-border-color: #CBD5E1;">
+            <BorderPane.margin>
+                <Insets bottom="15" left="20" right="20" top="5" />
+            </BorderPane.margin>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <Label alignment="CENTER" maxWidth="Infinity" style="-fx-background-color: #5E1A33;                       -fx-text-fill: white;                       -fx-padding: 10px;" text="CineLuz | Gestión de informes" />
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"m":"com.clasedam.gestioncine","l":"com.clasedam.gestioncine"}];updateSearchResults();
