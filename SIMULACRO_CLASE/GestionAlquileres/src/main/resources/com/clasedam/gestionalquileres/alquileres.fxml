@@ -1,66 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.clasedam.gestionalquileres.AlquileresController"
-            prefWidth="1000" prefHeight="750"
-            style="-fx-background-color: #F1F5F9;">
+<BorderPane prefHeight="750" prefWidth="1000" style="-fx-background-color: #F1F5F9;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.clasedam.gestionalquileres.AlquileresController">
 
     <top>
         <VBox spacing="12">
 
-            <HBox alignment="CENTER_LEFT" spacing="15"
-                  style="-fx-background-color: #1E3A5F;">
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #1E3A5F;">
                 <padding>
-                    <Insets top="15" right="20" bottom="15" left="20"/>
+                    <Insets bottom="15" left="20" right="20" top="15" />
                 </padding>
 
-                <Label text="SportRent"
-                       style="-fx-font-size: 26px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: white;"/>
+                <Label style="-fx-font-size: 26px;                               -fx-font-weight: bold;                               -fx-text-fill: white;" text="SportRent" />
 
-                <Label text="Gestión de alquileres"
-                       style="-fx-font-size: 16px;
-                              -fx-text-fill: white;"/>
+                <Label style="-fx-font-size: 16px;                               -fx-text-fill: white;" text="Gestión de alquileres" />
 
-                <Region HBox.hgrow="ALWAYS"/>
+                <Region HBox.hgrow="ALWAYS" />
 
-                <HBox alignment="CENTER_RIGHT"
-                      prefWidth="150" prefHeight="40"/>
+                <HBox alignment="CENTER_RIGHT" prefHeight="40" prefWidth="150">
+               <children>
+                  <MenuButton mnemonicParsing="false" text="? Ayuda">
+                    <items>
+                      <MenuItem fx:id="miManual" mnemonicParsing="false" text="Manual de Usuario" />
+                      <MenuItem fx:id="miReferencia" mnemonicParsing="false" text="Guia de referencia" />
+                        <MenuItem fx:id="miTutorial" mnemonicParsing="false" text="Tutorial" />
+                        <MenuItem fx:id="miDatos" mnemonicParsing="false" text="Documentacion de datos" />
+                        <MenuItem fx:id="miJavadoc" mnemonicParsing="false" text="Documentacion tecnica" />
+                    </items>
+                  </MenuButton>
+               </children></HBox>
 
             </HBox>
 
             <HBox alignment="CENTER_LEFT" spacing="15">
                 <padding>
-                    <Insets top="5" right="20" bottom="15" left="20"/>
+                    <Insets bottom="15" left="20" right="20" top="5" />
                 </padding>
 
-                <Label text="Material:"
-                       style="-fx-font-size: 14px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #1E3A5F;"/>
+                <Label style="-fx-font-size: 14px;                               -fx-font-weight: bold;                               -fx-text-fill: #1E3A5F;" text="Material:" />
 
-                <ComboBox fx:id="cmbMaterial"
-                          editable="true"
-                          prefWidth="230"/>
+                <ComboBox fx:id="cmbMaterial" editable="true" prefWidth="230">
+               <tooltip>
+                  <Tooltip text="Eliga un material" />
+               </tooltip></ComboBox>
 
-                <Button fx:id="btnGenerar"
-                        text="Generar informe"
-                        style="-fx-background-color: #1E3A5F;
-                               -fx-text-fill: white;
-                               -fx-font-weight: bold;"/>
+                <Button fx:id="btnGenerar" style="-fx-background-color: #1E3A5F;                                -fx-text-fill: white;                                -fx-font-weight: bold;" text="Generar informe">
+               <tooltip>
+                  <Tooltip text="Genera el informe de alquileres del material seleccionado" />
+               </tooltip></Button>
 
-                <Button fx:id="btnExportar"
-                        text="Exportar a PDF"
-                        disable="true"
-                        style="-fx-background-color: #2563EB;
-                               -fx-text-fill: white;
-                               -fx-font-weight: bold;"/>
+                <Button fx:id="btnExportar" disable="true" style="-fx-background-color: #2563EB;                                -fx-text-fill: white;                                -fx-font-weight: bold;" text="Exportar a PDF">
+               <tooltip>
+                  <Tooltip text="Guarda el informe generado en un archivo PDF" />
+               </tooltip></Button>
 
             </HBox>
 
@@ -68,22 +72,15 @@
     </top>
 
     <center>
-        <StackPane fx:id="contenedorInforme"
-                   style="-fx-background-color: white;
-                          -fx-border-color: #CBD5E1;">
+        <StackPane fx:id="contenedorInforme" style="-fx-background-color: white;                           -fx-border-color: #CBD5E1;">
             <BorderPane.margin>
-                <Insets top="5" right="20" bottom="15" left="20"/>
+                <Insets bottom="15" left="20" right="20" top="5" />
             </BorderPane.margin>
         </StackPane>
     </center>
 
     <bottom>
-        <Label text="SportRent | Gestión de informes"
-               maxWidth="Infinity"
-               alignment="CENTER"
-               style="-fx-background-color: #1E3A5F;
-                      -fx-text-fill: white;
-                      -fx-padding: 10px;"/>
+        <Label alignment="CENTER" maxWidth="Infinity" style="-fx-background-color: #1E3A5F;                       -fx-text-fill: white;                       -fx-padding: 10px;" text="SportRent | Gestión de informes" />
     </bottom>
 
 </BorderPane>

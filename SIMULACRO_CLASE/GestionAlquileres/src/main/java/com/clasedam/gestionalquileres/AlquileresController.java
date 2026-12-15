@@ -1,6 +1,7 @@
 package com.clasedam.gestionalquileres;
 
 import java.io.File;
+import java.net.URL;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -8,7 +9,11 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.layout.StackPane;
 import net.sf.jasperreports.engine.JasperPrint;
 import javafx.embed.swing.SwingNode;
+import javafx.scene.Scene;
+import javafx.scene.control.MenuItem;
+import javafx.scene.web.WebView;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import javax.swing.SwingUtilities;
 import net.sf.jasperreports.swing.JRViewer;
 
@@ -29,6 +34,21 @@ public class AlquileresController {
 
     @FXML
     private StackPane contenedorInforme;
+    
+    @FXML
+    private MenuItem miDatos;
+
+    @FXML
+    private MenuItem miJavadoc;
+
+    @FXML
+    private MenuItem miManual;
+
+    @FXML
+    private MenuItem miReferencia;
+
+    @FXML
+    private MenuItem miTutorial;
 
     //Guarda el ultimo informe generado para poder exportarlo despues a PDF
     private JasperPrint informeActual;
@@ -56,6 +76,11 @@ public class AlquileresController {
         //AÑADIR LA ACTIVACION DE LOS BOTONES
         btnGenerar.setOnAction(event->generarInforme());
         btnExportar.setOnAction(event->exportarInforme());
+        miManual.setOnAction(event -> mostrarAyuda("/ayuda/manual/Manual.html", "Manual de usuario"));
+        miReferencia.setOnAction(event -> mostrarAyuda("/ayuda/referencia/Referencia.html", "Guía de referencia"));
+        miTutorial.setOnAction(event -> mostrarAyuda("/ayuda/tutorial/Tutorial.html", "Tutorial"));
+        miDatos.setOnAction(event -> mostrarAyuda("/ayuda/datos/Datos.html", "Documentación de datos"));
+        miJavadoc.setOnAction(event -> mostrarAyuda("/ayuda/javadoc/index.html", "Documentación técnica (Javadoc)"));
         
 
     }
@@ -162,8 +187,44 @@ public class AlquileresController {
             alerta.showAndWait();
             e.printStackTrace();
         }
+    }
+    
+    /**
+     * Muestra un documento de ayuda HTML en una ventana independiente.
+     * Si el documento no existe, avisa al usuario y no abre la ventana.
+     *
+     * @param ruta ruta del documento HTML dentro de resources
+     * @param titulo título de la ventana de ayuda
+     */
+    public void mostrarAyuda(String ruta, String titulo){
+        //Busca el HTML dentro de resources y devuelve la direccion si existe
+        URL recurso=getClass().getResource(ruta);
         
+        //Si no la encuentra avisa y sale del metodo
+        if(recurso==null){
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error de ayuda");
+            alerta.setHeaderText(
+                    "No se encuentra el documento de ayuda");
+            alerta.setContentText(
+                    "El documento no está disponible.");
+            alerta.showAndWait();
+            return; // sale sin crear la ventana
+        }
         
-
+        //Crea un mini navegador
+        WebView visorAyuda= new WebView();
+        visorAyuda.getEngine().load(recurso.toExternalForm());
+        
+        //Crea la ventana nueva
+        Stage ventanaAyuda= new Stage();
+        
+        //Titulo de la ventana
+        ventanaAyuda.setTitle(titulo);
+        ventanaAyuda.setScene(new Scene(visorAyuda, 900, 700));
+        
+        //Enseña la ventana
+        ventanaAyuda.show();
+        
     }
 }
