@@ -7,6 +7,8 @@
 
 Repositorio con el trabajo de la **Unidad 4**: diseño de informes con **Jaspersoft Studio** e integración en aplicaciones **JavaFX** que los generan, los muestran, los exportan a PDF y ofrecen un **sistema de ayuda**.
 
+Contiene las prácticas de la unidad y **cuatro simulacros de examen**: el propuesto en clase (SportRent) y tres más de repaso (CineLuz, VetSur y Hotel Mirador), que practican parámetros de tipo **texto** y **número**, distintas variables y dos tipos de gráfico.
+
 ---
 
 ## Estructura del repositorio
@@ -16,17 +18,44 @@ DI_UD4/
 ├── APP_GESTION_INFORMES/          Prácticas de la unidad (app de pedidos)
 │   ├── GestionInformes/           Aplicación JavaFX (proyecto Maven de NetBeans)
 │   └── Informe_UD4/               Proyecto de Jaspersoft Studio
-│       └── InformePedidos.jrxml
 │
 ├── SIMULACRO_CLASE/               Simulacro de clase "SportRent"
-│   ├── GestionAlquileres/         Aplicación JavaFX (proyecto Maven de NetBeans)
+│   ├── GestionAlquileres/         Aplicación JavaFX
 │   ├── Informe_SportRent/         Proyecto de Jaspersoft Studio
-│   │   └── InformeAlquileres.jrxml
-│   └── Documentacion/             Enunciado, guía de preparación, script SQL,
-│                                  plantillas de ayuda y capturas propias
+│   └── Documentacion/             Enunciado, preparación, script SQL,
+│                                  plantillas y capturas propias
+│
+├── SIMULACRO_CINE/                Simulacro de repaso "CineLuz"
+│   ├── GestionCine/
+│   ├── Informe_CineLuz/
+│   └── Documentacion/
+│
+├── SIMULACRO_VET/                 Simulacro de repaso "VetSur"
+│   ├── GestionVeterinaria/
+│   ├── Informe_VetSur/
+│   └── Documentacion/
+│
+├── SIMULACRO_HOTEL/               Simulacro de repaso "Hotel Mirador"
+│   ├── GestionHotel/
+│   ├── Informe_HotelMirador/
+│   └── Documentacion/
+│
 ├── .gitignore
 └── README.md
 ```
+
+---
+
+## Resumen de los simulacros
+
+| Simulacro | Datos | Parámetro | "Todos" | Variables del Summary | Gráfico |
+|---|---|---|---|---|---|
+| **SportRent** | Alquileres de material deportivo | `Material` · **String** | `%` con `LIKE` | Count · Sum | Barras |
+| **CineLuz** | Ventas de entradas de cine | `Sala` · **Integer** | `0` con `= 0 OR` | Count · Sum · Sum | Barras |
+| **VetSur** | Consultas de una clínica veterinaria | `Especie` · **String** | `%` con `LIKE` | Count · Sum · **Average** | **Tarta** |
+| **Hotel Mirador** | Reservas de un hotel | `Planta` · **Integer** | `0` con `= 0 OR` | Count · Sum · Sum | Barras |
+
+Todos siguen el mismo esquema de examen: **1)** informe en Jaspersoft Studio sobre MySQL, **2)** integración en JavaFX, **3)** documentación y Javadoc y **4)** sistema de ayuda.
 
 ---
 
@@ -37,8 +66,8 @@ Aplicación de consulta de **pedidos por ciudad** (datos de `Pedidos.csv`).
 | Práctica | Contenido |
 |---|---|
 | **P1 · Informe** | Consulta de la tabla `ORDERS`, bandas (Title, Column Header, Detail, Summary), formatos `dd/MM/yyyy` y `#,##0.00`, variable `TotalGastosEnvio` (Sum) |
-| **P2 · Parámetro y gráfico** | Parámetro `Ciudad` (`WHERE SHIPCITY LIKE $P{Ciudad}`, `%` = todas) y dataset `GastosPorCiudad` con el top 10 de ciudades + la ciudad elegida (subconsulta y `UNION`) en un gráfico de barras |
-| **P3 · App JavaFX** | `pom.xml` y `module-info.java`, `GestorInformes` (compilar, rellenar y exportar), ventana `informes.fxml` y `InformesController` (combo editable, visor `JRViewer` en un `SwingNode`, exportación con `FileChooser`) |
+| **P2 · Parámetro y gráfico** | Parámetro `Ciudad` (`WHERE SHIPCITY LIKE $P{Ciudad}`, `%` = todas) y dataset `GastosPorCiudad` con el top 10 de ciudades + la ciudad elegida en un gráfico de barras |
+| **P3 · App JavaFX** | `GestorInformes` (compilar, rellenar y exportar), ventana `informes.fxml` y `InformesController` (combo editable, visor `JRViewer` en un `SwingNode`, exportación con `FileChooser`) |
 | **P4 · Usabilidad y documentación** | Tooltips, aviso de ciudad no válida (sin distinguir mayúsculas) y Javadoc de todas las clases |
 | **P5 · Sistema de ayuda** | `MenuButton` "? Ayuda" con 5 opciones que abren cada documento HTML en una ventana nueva con `WebView` |
 
@@ -46,37 +75,70 @@ Aplicación de consulta de **pedidos por ciudad** (datos de `Pedidos.csv`).
 
 ## 2. SIMULACRO_CLASE · SportRent
 
-Simulacro propuesto en clase: aplicación **GestionAlquileres** para consultar los **alquileres de material deportivo** de SportRent.
+Aplicación **GestionAlquileres** para consultar los **alquileres de material deportivo**.
 
-### Entorno
-- **MySQL 8.0 en Docker** (contenedor `mysql-jasper`, puerto **3307**), con la base de datos `deporte` creada con `Alquileres.sql`.
-- Adaptador JDBC **`DeporteMySQL`** en Jaspersoft Studio, con el conector `mysql-connector-j-8.4.0.jar`.
-- La aplicación no usa MySQL: carga `Alquileres.csv` en una base de datos **HSQLDB en memoria** con la misma tabla `ALQUILERES`.
+- **Informe** `InformeAlquileres.jrxml`: título **ALQUILERES DE MATERIAL**, parámetro **`Material`** (String, `WHERE MATERIAL LIKE $P{Material}`), Summary con nº de alquileres y importe total, y gráfico de barras **UNIDADES ALQUILADAS** (dataset `UnidadesPorMaterial`).
+- **App**: selector editable ("Todos los materiales" o vacío = todos), nombres sin distinguir mayúsculas, aviso si el material no existe **sin sustituir el informe anterior** y exportación a PDF solo tras generar un informe.
+- **Documentación**: diccionario de datos, manual, guía de referencia y tutorial (informe de Raqueta) con **capturas propias** (`Documentacion/capturas`).
 
-### 1. Informe (`InformeAlquileres.jrxml`)
-- Título **ALQUILERES DE MATERIAL** (22 pt, negrita, `#24476B`) y cabeceras con fondo `#24476B` y texto blanco.
-- Columnas Nº alquiler, Material, Fecha (`dd/MM/yyyy`), Unidades e Importe (`#,##0.00 €`).
-- Parámetro **`Material`** (String): `WHERE MATERIAL LIKE $P{Material}` (`%` = todos).
-- **Summary** con el número de alquileres (Count) y el importe total (Sum), fondo `#E7EFF7`.
-- Gráfico de barras **UNIDADES ALQUILADAS** con el dataset `UnidadesPorMaterial` (`SUM(UNIDADES)` por material, filtrado por el mismo parámetro), barras `#24476B`.
-
-### 2. Integración en JavaFX
-- `GestorInformes`: genera el informe con el parámetro `Material` y lo exporta a PDF.
-- `AlquileresController`: selector editable ("Todos los materiales" o vacío = todos), nombres sin distinguir mayúsculas, aviso si el material no existe **sin sustituir el informe anterior**, y exportación a PDF habilitada solo tras generar un informe válido.
-
-### 3. Documentación
-- Diccionario de datos, manual de usuario, guía de referencia y tutorial (informe de Raqueta), redactados a partir de las plantillas e ilustrados con **capturas propias** (`Documentacion/capturas`).
-- Javadoc de los métodos implementados.
-
-### 4. Sistema de ayuda
-- Tooltips en el selector y en los dos botones.
-- `MenuButton` **"? Ayuda"** arriba a la derecha con 5 opciones (Manual de usuario, Guía de referencia, Tutorial, Documentación de datos y Documentación técnica), que se abren con un método reutilizable `mostrarAyuda(ruta, titulo)` y controlan los documentos inexistentes.
-
-### Valores de comprobación
 | Filtro | Nº alquileres | Importe total | Gráfico (unidades) |
 |---|---|---|---|
 | Todos | 10 | 200,00 € | Balon 6 · Bicicleta 6 · Patines 5 · Raqueta 6 |
 | Raqueta | 3 | 36,00 € | Raqueta 6 |
+
+---
+
+## 3. SIMULACRO_CINE · CineLuz
+
+Aplicación **GestionCine** para consultar las **ventas de entradas** de un cine con tres salas.
+
+- **Informe** `InformeVentas.jrxml`: título **VENTAS DE ENTRADAS**, parámetro **`Sala`** (Integer, `WHERE ($P{Sala} = 0 OR SALA = $P{Sala})`), Summary con nº de ventas, total de entradas y recaudación, y gráfico de barras **ENTRADAS POR PELÍCULA**.
+- **App**: las salas (números) se cargan en el selector como texto con `String.valueOf`; el texto escrito se convierte con `Integer.parseInt`. Dos avisos: **dato no válido** (no es un número) y **la sala no existe**.
+
+| Sala | Nº ventas | Entradas | Recaudación | Gráfico (entradas por película) |
+|---|---|---|---|---|
+| 0 (todas) | 12 | 346 | 2.595,00 € | El faro 57 · La isla 56 · Risas en casa 110 · Viaje a Marte 123 |
+| 2 | 4 | 110 | 825,00 € | El faro 45 · Risas en casa 65 |
+
+---
+
+## 4. SIMULACRO_VET · VetSur
+
+Aplicación **GestionVeterinaria** para consultar las **consultas de una clínica veterinaria**.
+
+- **Informe** `InformeConsultas.jrxml`: título **CONSULTAS VETERINARIAS**, parámetro **`Especie`** (String, `WHERE ESPECIE LIKE $P{Especie}`), Summary con nº de consultas, importe total e **importe medio** (variable **Average**), y **gráfico de tarta** **IMPORTE POR TRATAMIENTO** (Key = tratamiento, Value = suma del importe).
+- **App**: la especie se reconoce sin distinguir mayúsculas (`gato` = `Gato`) y avisa si no existe, sin sustituir el informe anterior.
+
+| Especie | Nº consultas | Importe total | Importe medio | Gráfico (importe por tratamiento) |
+|---|---|---|---|---|
+| `%` (todas) | 12 | 475,00 € | 39,58 € | Consulta 125,00 € · Limpieza dental 215,00 € · Vacuna 135,00 € |
+| Gato | 4 | 160,00 € | 40,00 € | Consulta 50,00 € · Limpieza dental 75,00 € · Vacuna 35,00 € |
+
+---
+
+## 5. SIMULACRO_HOTEL · Hotel Mirador
+
+Aplicación **GestionHotel** para consultar las **reservas** de un hotel con tres plantas.
+
+- **Informe** `InformeReservas.jrxml`: título **RESERVAS DEL HOTEL**, **7 columnas**, parámetro **`Planta`** (Integer, `WHERE ($P{Planta} = 0 OR PLANTA = $P{Planta})`), Summary con nº de reservas, total de noches e ingresos, y gráfico de barras **NOCHES POR TIPO DE HABITACIÓN**.
+- **App**: igual que CineLuz, con los avisos **dato no válido** y **la planta no existe**.
+
+| Planta | Nº reservas | Noches | Ingresos | Gráfico (noches por tipo) |
+|---|---|---|---|---|
+| 0 (todas) | 12 | 28 | 2.760,00 € | Doble 12 · Individual 10 · Suite 6 |
+| 3 | 4 | 11 | 1.320,00 € | Doble 2 · Individual 4 · Suite 5 |
+
+---
+
+## Lo que tienen en común todas las aplicaciones
+
+| Parte | Cómo se hace |
+|---|---|
+| `GestorInformes` | Carga `"/informes/Informe....jrxml"` (con `/` delante), lo compila, rellena el parámetro con `Map<String, Object>` y exporta a PDF |
+| Controlador | `initialize()` carga el selector y, al final, conecta botones y menú; `generarInforme()` valida y muestra el informe en un `SwingNode` con `JRViewer`; `exportarInforme()` usa `FileChooser` |
+| Validación | Los avisos hacen `return` **antes** de tocar el informe, así se conserva el anterior |
+| Ayuda | Tooltips en selector y botones, y `MenuButton` "? Ayuda" con 5 opciones que llaman a `mostrarAyuda(ruta, titulo)` (ventana con `WebView` y control de documento inexistente) |
+| Documentación | Datos, manual, referencia y tutorial exportados a HTML en `resources/ayuda/...`, y Javadoc generado en `resources/ayuda/javadoc` |
 
 ---
 
@@ -97,26 +159,26 @@ Simulacro propuesto en clase: aplicación **GestionAlquileres** para consultar l
 
 ## Cómo ejecutar
 
-**Aplicaciones (GestionInformes / GestionAlquileres)**
-1. Abrir el proyecto en NetBeans y comprobar que usa **JDK 21** (Properties → Build → Compile).
-2. Pulsar **Run** (`mvn clean javafx:run`).
+**Base de datos para los informes (Jaspersoft Studio)**
+1. Arrancar el contenedor: `docker start mysql-jasper` (o crearlo con el `docker run` de la guía de preparación de cada simulacro).
+2. Ejecutar el script de la carpeta `Documentacion` de cada simulacro desde DBeaver (**Alt + X**): `Alquileres.sql`, `Ventas.sql`, `Consultas.sql` o `Reservas.sql`. Cada uno crea su propia base de datos (`deporte`, `cine`, `veterinaria`, `hotel`).
+3. Crear el adaptador JDBC con `com.mysql.cj.jdbc.Driver`, la URL `jdbc:mysql://localhost:3307/<bd>?useSSL=false&allowPublicKeyRetrieval=true`, el usuario `jasper` y el conector `mysql-connector-j-8.4.0.jar` en *Driver Classpath*.
 
-**Informe del simulacro en Jaspersoft Studio**
-1. Arrancar el contenedor: `docker start mysql-jasper` (o crearlo con el `docker run` de la guía de preparación).
-2. Ejecutar `Documentacion/Alquileres.sql` (desde DBeaver o con `docker exec -it mysql-jasper mysql -u root -p`).
-3. Abrir el proyecto `Informe_SportRent` con el adaptador `DeporteMySQL`.
+**Aplicaciones**
+1. Abrir el proyecto en NetBeans con **JDK 21**.
+2. Pulsar **Run** (`mvn clean javafx:run`). Las aplicaciones no usan MySQL: cargan su CSV en una base de datos **HSQLDB en memoria**.
 
 ---
 
-## Material de la profesora utilizado
+## Material utilizado
 
-| Material | Uso |
+| Material | Origen |
 |---|---|
-| Proyecto de ejemplo **GestionInformes**: `ConexionJDBC.java`, `Pedidos.csv` y documentos de ayuda HTML | Usados como modelo y recurso en `APP_GESTION_INFORMES` |
-| Proyecto inicial **GestionAlquileres**: `App.java`, `ConexionJDBC.java`, `alquileres.fxml` (diseño base), `pom.xml`, `module-info.java` y `Alquileres.csv` | Punto de partida del simulacro |
-| Enunciado, guía de preparación, `Alquileres.sql` y plantillas de documentación | En `SIMULACRO_CLASE/Documentacion` |
+| Proyecto de ejemplo **GestionInformes** (`ConexionJDBC.java`, `Pedidos.csv`, documentos de ayuda HTML) | Profesora |
+| Simulacro **SportRent**: proyecto inicial, enunciado, guía de preparación, `Alquileres.sql` y plantillas | Profesora |
+| Simulacros de repaso **CineLuz, VetSur y Hotel Mirador**: enunciados y proyectos iniciales con el mismo formato que SportRent | Material de repaso adicional (no proporcionado por la profesora) |
 
-**Elaborado por mí:** los informes `InformePedidos.jrxml` e `InformeAlquileres.jrxml`, las clases `GestorInformes`, `InformesController` y `AlquileresController`, la ventana `informes.fxml`, los tooltips y el menú de ayuda, la validación de datos, el Javadoc, la documentación del simulacro y todas las capturas.
+**Elaborado por mí:** los informes `.jrxml` de las prácticas y de los simulacros, las clases `GestorInformes` y los controladores, los tooltips y el menú de ayuda, la validación de datos, el Javadoc, la documentación y las capturas.
 
 ---
 
