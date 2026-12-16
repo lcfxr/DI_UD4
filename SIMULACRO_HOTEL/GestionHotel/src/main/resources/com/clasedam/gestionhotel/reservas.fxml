@@ -1,66 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.clasedam.gestionhotel.ReservasController"
-            prefWidth="1000" prefHeight="750"
-            style="-fx-background-color: #FFF7ED;">
+<BorderPane prefHeight="750" prefWidth="1000" style="-fx-background-color: #FFF7ED;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.clasedam.gestionhotel.ReservasController">
 
     <top>
         <VBox spacing="12">
 
-            <HBox alignment="CENTER_LEFT" spacing="15"
-                  style="-fx-background-color: #7C2D12;">
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #7C2D12;">
                 <padding>
-                    <Insets top="15" right="20" bottom="15" left="20"/>
+                    <Insets bottom="15" left="20" right="20" top="15" />
                 </padding>
 
-                <Label text="Hotel Mirador"
-                       style="-fx-font-size: 26px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: white;"/>
+                <Label style="-fx-font-size: 26px;                               -fx-font-weight: bold;                               -fx-text-fill: white;" text="Hotel Mirador" />
 
-                <Label text="Gestión de reservas"
-                       style="-fx-font-size: 16px;
-                              -fx-text-fill: white;"/>
+                <Label style="-fx-font-size: 16px;                               -fx-text-fill: white;" text="Gestión de reservas" />
 
-                <Region HBox.hgrow="ALWAYS"/>
+                <Region HBox.hgrow="ALWAYS" />
 
-                <HBox alignment="CENTER_RIGHT"
-                      prefWidth="150" prefHeight="40"/>
+                <HBox alignment="CENTER_RIGHT" prefHeight="40" prefWidth="150">
+               <children>
+                  <MenuButton mnemonicParsing="false" text="MenuButton">
+                    <items>
+                      <MenuItem fx:id="miDatos" mnemonicParsing="false" text="Datos" />
+                      <MenuItem fx:id="miReferencia" mnemonicParsing="false" text="Referencia" />
+                        <MenuItem fx:id="miJavadoc" mnemonicParsing="false" text="Javadoc" />
+                        <MenuItem fx:id="miManual" mnemonicParsing="false" text="Manual" />
+                        <MenuItem fx:id="miUsuario" mnemonicParsing="false" text="Usuario" />
+                    </items>
+                  </MenuButton>
+               </children></HBox>
 
             </HBox>
 
             <HBox alignment="CENTER_LEFT" spacing="15">
                 <padding>
-                    <Insets top="5" right="20" bottom="15" left="20"/>
+                    <Insets bottom="15" left="20" right="20" top="5" />
                 </padding>
 
-                <Label text="Planta:"
-                       style="-fx-font-size: 14px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #7C2D12;"/>
+                <Label style="-fx-font-size: 14px;                               -fx-font-weight: bold;                               -fx-text-fill: #7C2D12;" text="Planta:" />
 
-                <ComboBox fx:id="cmbPlanta"
-                          editable="true"
-                          prefWidth="230"/>
+                <ComboBox fx:id="cmbPlanta" editable="true" prefWidth="230">
+               <tooltip>
+                  <Tooltip text="Elige un numero para seleccionar la planta" />
+               </tooltip></ComboBox>
 
-                <Button fx:id="btnGenerar"
-                        text="Generar informe"
-                        style="-fx-background-color: #7C2D12;
-                               -fx-text-fill: white;
-                               -fx-font-weight: bold;"/>
+                <Button fx:id="btnGenerar" style="-fx-background-color: #7C2D12;                                -fx-text-fill: white;                                -fx-font-weight: bold;" text="Generar informe">
+               <tooltip>
+                  <Tooltip text="Pulsa para generar el informe" />
+               </tooltip></Button>
 
-                <Button fx:id="btnExportar"
-                        text="Exportar a PDF"
-                        disable="true"
-                        style="-fx-background-color: #EA580C;
-                               -fx-text-fill: white;
-                               -fx-font-weight: bold;"/>
+                <Button fx:id="btnExportar" disable="true" style="-fx-background-color: #EA580C;                                -fx-text-fill: white;                                -fx-font-weight: bold;" text="Exportar a PDF">
+               <tooltip>
+                  <Tooltip text="Pulsa para exportar el PDF" />
+               </tooltip></Button>
 
             </HBox>
 
@@ -68,22 +72,15 @@
     </top>
 
     <center>
-        <StackPane fx:id="contenedorInforme"
-                   style="-fx-background-color: white;
-                          -fx-border-color: #CBD5E1;">
+        <StackPane fx:id="contenedorInforme" style="-fx-background-color: white;                           -fx-border-color: #CBD5E1;">
             <BorderPane.margin>
-                <Insets top="5" right="20" bottom="15" left="20"/>
+                <Insets bottom="15" left="20" right="20" top="5" />
             </BorderPane.margin>
         </StackPane>
     </center>
 
     <bottom>
-        <Label text="Hotel Mirador | Gestión de informes"
-               maxWidth="Infinity"
-               alignment="CENTER"
-               style="-fx-background-color: #7C2D12;
-                      -fx-text-fill: white;
-                      -fx-padding: 10px;"/>
+        <Label alignment="CENTER" maxWidth="Infinity" style="-fx-background-color: #7C2D12;                       -fx-text-fill: white;                       -fx-padding: 10px;" text="Hotel Mirador | Gestión de informes" />
     </bottom>
 
 </BorderPane>
