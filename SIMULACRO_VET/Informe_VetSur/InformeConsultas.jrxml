@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="InformeConsultas" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a492f7f5-b982-414c-b10f-b9a80543cab4">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="VetMySQL"/>
+	<subDataset name="ImportePorTratamiento" uuid="4a3bfebb-3b37-4fd9-95d5-274a24b0a0e5">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="VetMySQL"/>
+		<parameter name="Especie" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT TRATAMIENTO, SUM(IMPORTE) AS TOTAL_IMPORTE
+FROM CONSULTAS
+WHERE ESPECIE LIKE $P{Especie}
+GROUP BY TRATAMIENTO
+ORDER BY TRATAMIENTO]]>
+		</queryString>
+		<field name="TRATAMIENTO" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TRATAMIENTO"/>
+			<property name="com.jaspersoft.studio.field.label" value="TRATAMIENTO"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="CONSULTAS"/>
+		</field>
+		<field name="TOTAL_IMPORTE" class="java.math.BigDecimal">
+			<property name="com.jaspersoft.studio.field.name" value="TOTAL_IMPORTE"/>
+			<property name="com.jaspersoft.studio.field.label" value="TOTAL_IMPORTE"/>
+		</field>
+	</subDataset>
+	<parameter name="Especie" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT ID, MASCOTA, ESPECIE, FECHA, TRATAMIENTO, IMPORTE
+FROM CONSULTAS
+WHERE ESPECIE LIKE $P{Especie}
+ORDER BY MASCOTA]]>
+	</queryString>
+	<field name="ID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="ID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="CONSULTAS"/>
+	</field>
+	<field name="MASCOTA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="MASCOTA"/>
+		<property name="com.jaspersoft.studio.field.label" value="MASCOTA"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="CONSULTAS"/>
+	</field>
+	<field name="ESPECIE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ESPECIE"/>
+		<property name="com.jaspersoft.studio.field.label" value="ESPECIE"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="CONSULTAS"/>
+	</field>
+	<field name="FECHA" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="FECHA"/>
+		<property name="com.jaspersoft.studio.field.label" value="FECHA"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="CONSULTAS"/>
+	</field>
+	<field name="TRATAMIENTO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TRATAMIENTO"/>
+		<property name="com.jaspersoft.studio.field.label" value="TRATAMIENTO"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="CONSULTAS"/>
+	</field>
+	<field name="IMPORTE" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="IMPORTE"/>
+		<property name="com.jaspersoft.studio.field.label" value="IMPORTE"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="CONSULTAS"/>
+	</field>
+	<variable name="nConsultas" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{ID}]]></variableExpression>
+	</variable>
+	<variable name="importeTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{IMPORTE}]]></variableExpression>
+	</variable>
+	<variable name="importeMedio" class="java.math.BigDecimal" calculation="Average">
+		<variableExpression><![CDATA[$F{IMPORTE}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="70" y="10" width="395" height="50" forecolor="#14532D" uuid="d45e3778-4d8d-4734-a4dd-44ff980f95d5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CONSULTAS VETERINARIAS]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="51" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="92" height="25" forecolor="#FFFFFF" backcolor="#14532D" uuid="8dbdb961-1949-44d3-8464-ad5c7fa200ca">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nº CONSULTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="92" y="0" width="92" height="25" forecolor="#FFFFFF" backcolor="#14532D" uuid="983c9718-9cc6-461b-b7e3-28e26e3b13e1">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[MASCOTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="184" y="0" width="92" height="25" forecolor="#FFFFFF" backcolor="#14532D" uuid="7ae20945-df0b-4d93-a105-0e7aad4afb9e">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESPECIE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="276" y="0" width="92" height="25" forecolor="#FFFFFF" backcolor="#14532D" uuid="018f4d07-33d8-41ff-a16e-d71c12c7a15f">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="368" y="0" width="92" height="25" forecolor="#FFFFFF" backcolor="#14532D" uuid="6d08847f-9174-424d-8897-88100d96455d">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[TRATAMIENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="460" y="0" width="92" height="25" forecolor="#FFFFFF" backcolor="#14532D" uuid="58c7e556-f64d-4414-818b-4322946d20d2">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[IMPORTE]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="56" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="92" height="25" uuid="62f0502a-9e1b-4e16-95a6-9aa97f731e8a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4afc718f-bd18-4e6d-828e-1dee8e169f33"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ID}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="92" y="0" width="92" height="25" uuid="c83280fb-3c26-4f1d-934f-e87d5ad4839c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2c1920e2-5abd-4023-acf9-7618c76a3d61"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{MASCOTA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="184" y="0" width="92" height="25" uuid="f867ba31-cff2-47d5-bcbe-1d6663a66d15">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="04ca253c-ef5d-4541-8902-8fa0fe458236"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ESPECIE}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="276" y="0" width="92" height="25" uuid="5679d06f-6483-477e-aab5-85f5600281e7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e7d8e57-94e0-4be3-a538-382bd34d232b"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FECHA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="368" y="0" width="92" height="25" uuid="b58eb2f1-3243-4acf-ad2b-aa4886786f77">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eb35cedc-5e14-483c-bdda-ba95304e46fb"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TRATAMIENTO}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00€">
+				<reportElement x="460" y="0" width="92" height="25" uuid="4c42c041-64d0-4395-ae36-3947e5714a0b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="acc42b38-5185-45a2-814a-d2181127e2be"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{IMPORTE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="20" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="333" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="92" height="25" forecolor="#14532D" backcolor="#E7F6EE" uuid="58b64d9f-4670-4990-a9e4-01308ee9740e">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nº CONSULTAS:]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Opaque" x="92" y="0" width="92" height="25" forecolor="#14532D" backcolor="#E7F6EE" uuid="84d07cff-343c-473d-b769-c1f97d7a13c9">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{nConsultas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="184" y="0" width="92" height="25" forecolor="#14532D" backcolor="#E7F6EE" uuid="6bb87c09-9e7a-49da-a972-66ad0e51f66e">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[IMPORTE TOTAL:]]></text>
+			</staticText>
+			<textField pattern="#,##0.00€">
+				<reportElement mode="Opaque" x="276" y="0" width="92" height="25" forecolor="#14532D" backcolor="#E7F6EE" uuid="b4d9fbf7-bb25-4f67-8042-18881d1d31bd">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{importeTotal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="368" y="0" width="92" height="25" forecolor="#14532D" backcolor="#E7F6EE" uuid="9df882cd-172e-4195-bca5-312b9aa91727">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[IMPORTE MEDIO:]]></text>
+			</staticText>
+			<textField pattern="#,##0.00€">
+				<reportElement mode="Opaque" x="460" y="0" width="92" height="25" forecolor="#14532D" backcolor="#E7F6EE" uuid="eb4d0c30-f6d3-408f-9e06-128e4e2d17aa">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{importeMedio}]]></textFieldExpression>
+			</textField>
+			<pieChart>
+				<chart isShowLegend="true" evaluationTime="Report">
+					<reportElement x="0" y="66" width="555" height="200" uuid="ede07eab-311c-4c53-a136-cd8efde834b2">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<chartTitle>
+						<titleExpression><![CDATA["IMPORTE POR TRATAMIENTO"]]></titleExpression>
+					</chartTitle>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<pieDataset>
+					<dataset>
+						<datasetRun subDataset="ImportePorTratamiento" uuid="b3c37952-4c91-48fd-94d6-824515bc2ae5">
+							<datasetParameter name="Especie">
+								<datasetParameterExpression><![CDATA[$P{Especie}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+					</dataset>
+					<keyExpression><![CDATA[$F{TRATAMIENTO}]]></keyExpression>
+					<valueExpression><![CDATA[$F{TOTAL_IMPORTE}]]></valueExpression>
+					<labelExpression><![CDATA[$F{TRATAMIENTO}]]></labelExpression>
+				</pieDataset>
+				<piePlot>
+					<plot/>
+					<itemLabel/>
+				</piePlot>
+			</pieChart>
+		</band>
+	</summary>
+</jasperReport>

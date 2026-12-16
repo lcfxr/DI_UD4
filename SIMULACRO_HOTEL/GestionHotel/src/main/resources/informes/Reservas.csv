@@ -1,0 +1,13 @@
+ID,CLIENTE,PLANTA,TIPO,FECHA,NOCHES,IMPORTE
+1,Ana Ruiz,1,Individual,01/12/2026,2,120.00
+2,Luis Gil,2,Doble,01/12/2026,3,270.00
+3,Marta Sanz,3,Suite,02/12/2026,2,360.00
+4,Pablo Mora,1,Doble,02/12/2026,4,360.00
+5,Sara Vega,2,Individual,03/12/2026,1,60.00
+6,Jorge Paz,3,Doble,03/12/2026,2,180.00
+7,Elena Cano,1,Individual,04/12/2026,3,180.00
+8,Iván Ríos,2,Suite,04/12/2026,1,180.00
+9,Lucía Toro,3,Suite,05/12/2026,3,540.00
+10,Raúl León,2,Doble,05/12/2026,2,180.00
+11,Nuria Pino,1,Doble,06/12/2026,1,90.00
+12,Diego Mar,3,Individual,06/12/2026,4,240.00

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.clasedam.gestionhotel.ReservasController"
+            prefWidth="1000" prefHeight="750"
+            style="-fx-background-color: #FFF7ED;">
+
+    <top>
+        <VBox spacing="12">
+
+            <HBox alignment="CENTER_LEFT" spacing="15"
+                  style="-fx-background-color: #7C2D12;">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+
+                <Label text="Hotel Mirador"
+                       style="-fx-font-size: 26px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;"/>
+
+                <Label text="Gestión de reservas"
+                       style="-fx-font-size: 16px;
+                              -fx-text-fill: white;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_RIGHT"
+                      prefWidth="150" prefHeight="40"/>
+
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <padding>
+                    <Insets top="5" right="20" bottom="15" left="20"/>
+                </padding>
+
+                <Label text="Planta:"
+                       style="-fx-font-size: 14px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #7C2D12;"/>
+
+                <ComboBox fx:id="cmbPlanta"
+                          editable="true"
+                          prefWidth="230"/>
+
+                <Button fx:id="btnGenerar"
+                        text="Generar informe"
+                        style="-fx-background-color: #7C2D12;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button fx:id="btnExportar"
+                        text="Exportar a PDF"
+                        disable="true"
+                        style="-fx-background-color: #EA580C;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="contenedorInforme"
+                   style="-fx-background-color: white;
+                          -fx-border-color: #CBD5E1;">
+            <BorderPane.margin>
+                <Insets top="5" right="20" bottom="15" left="20"/>
+            </BorderPane.margin>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <Label text="Hotel Mirador | Gestión de informes"
+               maxWidth="Infinity"
+               alignment="CENTER"
+               style="-fx-background-color: #7C2D12;
+                      -fx-text-fill: white;
+                      -fx-padding: 10px;"/>
+    </bottom>
+
+</BorderPane>
